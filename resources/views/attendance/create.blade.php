@@ -1,0 +1,59 @@
+@extends('layouts.master')
+@section('content')
+    <main id="main" class="main">
+        <section class="section">
+            <div class="row">
+                <div class="card">
+                    <div class="card-body d-flex flex-row justify-content-between m-2">
+                    </div>
+                </div>
+                <div class="card-body">
+                    <!-- General Form Elements -->
+                    <form action="" method="POST">
+                        @csrf
+                        @method('POST')
+
+                        <div class="row mb-3">
+                            <label for="inputTime" class="col-sm-2 col-form-label">Date</label>
+                            <div class="col-sm-10">
+                                <input type="date" class="form-control start_time" name="date">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="description" class="form-label">Description</label>
+                            <textarea class="form-control" name="description" id="description"
+                                      placeholder="enter description"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="project" class="form-label">Project</label>
+                            <input type="text" name="project" class="form-control" id="project"
+                                   placeholder="enter project">
+                        </div>
+                        <div class="mb-3">
+                            <label for="task" class="form-label">Task</label>
+                            <input type="text" name="task" class="form-control" id="task" placeholder="enter task">
+                        </div>
+                        <label for="choose_time">Time</label>
+                        <select name="choose_time" id="choose_time">
+                            <option value="1hr">1hr</option>
+                            <option value="2hr">2hr</option>
+                            <option value="2hr">3hr</option>
+                            <option value="4hr">4hr</option>
+                        </select>
+
+                        <div class="row mb-3">
+                            <div class="col-sm-10 text-center">
+                                <button type="submit" class="btn btn-primary btn-sm">Submit</button>
+                            </div>
+                        </div>
+                    </form><!-- End General Form Elements -->
+
+                </div>
+            </div>
+            </div>
+        </section>
+        </div>
+    </main>
+
+@endsection
+

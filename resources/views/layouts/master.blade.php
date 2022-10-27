@@ -73,7 +73,14 @@
                 <svg class="nav-icon">
                     <use xlink:href="vendors/@coreui/icons/svg/free.svg#cil-speedometer"></use>
                 </svg> Dashboard<span class="badge badge-sm bg-info ms-auto">NEW</span></a></li>
+        <li class="nav-item"><a class="nav-link" href="{{route('home')}}">
+                <svg class="nav-icon">
+                    <use xlink:href="vendors/@coreui/icons/svg/free.svg#cil-speedometer"></use>
+                </svg> Attendance<span class="badge badge-sm bg-info ms-auto">NEW</span></a></li>
             </ul>
+
+
+
     <button class="sidebar-toggler" type="button" data-coreui-toggle="unfoldable"></button>
 </div>
 <div class="wrapper d-flex flex-column min-vh-100 bg-light">
@@ -90,6 +97,7 @@
             <ul class="header-nav d-none d-md-flex">
                 <li class="nav-item"><a class="nav-link" href="{{route('home')}}">Dashboard</a></li>
                 <li class="nav-item"><a class="nav-link" href="#">Users</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Attendance entry</a></li>
                 <li class="nav-item"><a class="nav-link" href="#">Settings</a></li>
             </ul>
             <ul class="header-nav ms-auto">
