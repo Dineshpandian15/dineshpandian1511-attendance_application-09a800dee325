@@ -3,11 +3,9 @@
     <main id="main" class="main">
 
         <div class="card">
-            <div class="card-body d-flex flex-row justify-content-between m-2">
-            </div>
-        </div>
-        <div class="card-body d-flex flex-row justify-content-between m-2">
-            <!-- General Form Elements -->
+            <div class="card-body">
+                <h5 class="card-title">Enter your details</h5>
+                <!-- General Form Elements -->
             <form action="{{route('attendance.store')}}" method="POST">
                 @csrf
                 @method('POST')
@@ -63,7 +61,7 @@
             </form><!-- End General Form Elements -->
 
         </div>
-
+        </div>
     </main>
 
 @endsection
