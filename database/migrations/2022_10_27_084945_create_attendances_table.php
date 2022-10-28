@@ -20,6 +20,7 @@ return new class extends Migration
             $table->text('project');
             $table->text('task');
             $table->text('choose_time');
+            $table->integer('status')->default('0');
             $table->timestamps();
         });
     }

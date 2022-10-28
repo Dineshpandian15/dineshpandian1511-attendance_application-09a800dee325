@@ -4,11 +4,11 @@
         <div class="card">
             <div class="card-body table-responsive">
                 <div class="d-flex flex-row justify-content-between m-2">
-                    <div><h4 class="p-2 card-title">Orders</h4></div>
-                    <div><a class="btn btn-info btn-sm" href="">Create Entry</a></div>
+                    <div><h4 class="p-2 card-title">Attendance</h4></div>
+                    <div><a class="btn btn-info btn-sm" href="{{route('attendance.create')}}">Create Entry</a></div>
                 </div>
 
-                <table class="table table-bordered w-100" id="order-crud">
+                <table class="table table-bordered w-100" id="attendance-crud">
                     <thead>
                     <tr class="text-center">
                         <th>Id</th>
@@ -17,10 +17,38 @@
                         <th>Project</th>
                         <th>Task</th>
                         <th>Choose Time</th>
+                        <th>Status</th>
+                        <th>Action</th>
                     </tr>
                     </thead>
                     <tbody>
+                    @foreach($value as $val)
+                        <tr>
+                            <td>{{$val->id}}</td>
+                            <td>{{$val->date}}</td>
+                            <td>{{$val->description}}</td>
+                            <td>{{$val->project}}</td>
+                            <td>{{$val->task}}</td>
+                            <td>{{$val->choose_time}}</td>
+                            <td>@if($val->status==0)
+                                    <span class=" p-2 m-1 badge bg-warning text-white">Pending</span>
+                                @elseif($val->status==1)
+                                    <span class=" p-2 m-1 badge bg-success text-white">Approved</span>
+                                @endif
+                            </td>
+                            <td>
+                                <form action="{{ route('attendance.destroy',$val->id) }}" method="POST">
 
+                                    <a class="btn btn-primary" href="{{ route('attendance.edit',$val->id) }}">Edit</a>
+
+                                    @csrf
+                                    @method('DELETE')
+
+                                    <button type="submit" class="btn btn-danger">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    @endforeach
                     </tbody>
                 </table>
             </div>
