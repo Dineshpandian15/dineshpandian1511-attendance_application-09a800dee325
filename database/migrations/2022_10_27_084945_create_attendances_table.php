@@ -21,6 +21,7 @@ return new class extends Migration
             $table->text('task');
             $table->text('choose_time');
             $table->integer('status')->default('0');
+            $table->
             $table->timestamps();
         });
     }
