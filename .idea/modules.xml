@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/dineshpandian1511-attendance_application-09a800dee325.iml" filepath="$PROJECT_DIR$/.idea/dineshpandian1511-attendance_application-09a800dee325.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/attendance_application.iml" filepath="$PROJECT_DIR$/.idea/attendance_application.iml" />
     </modules>
   </component>
 </project>

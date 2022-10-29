@@ -8,25 +8,38 @@
                     @role('user')
                     <div><a class="btn btn-info btn-sm" href="{{route('attendance.create')}}">Create Entry</a></div>
                     @endrole
+                    @role('admin')
+                    <div><a class="btn btn-info btn-sm" href="{{route('approve-all')}}">Approve all</a></div>
+                    @endrole
                 </div>
-
+                @if ($message = Session::get('success'))
+                    <div class="alert alert-success">
+                        <p>{{ $message }}</p>
+                    </div>
+                @endif
+                @if ($message = Session::get('error'))
+                    <div class="alert alert-danger">
+                        <p>{{ $message }}</p>
+                    </div>
+                @endif
                 <table class="table table-bordered w-100" id="attendance-crud">
                     <thead>
                     <tr class="text-center">
                         <th>Id</th>
+                        <th>Username</th>
                         <th>Date</th>
                         <th>Description</th>
                         <th>Project</th>
                         <th>Task</th>
                         <th>Choose Time</th>
                         <th>Status</th>
-                        <th>Action</th>
                     </tr>
                     </thead>
                     <tbody>
                     @foreach($value as $val)
                         <tr>
                             <td>{{$val->id}}</td>
+                            <td>{{$val->user->name}}</td>
                             <td>{{$val->date}}</td>
                             <td>{{$val->description}}</td>
                             <td>{{$val->project}}</td>
@@ -53,7 +66,9 @@
                                     @method('DELETE')
                                     @role('user')
                                     @if($val->status==0)
-                                        <button type="submit" class="btn btn-danger">Delete</button>
+                                        <button type="submit" class="btn btn-danger"
+                                                onclick="return confirm('Are you sure?')">Delete
+                                        </button>
                                     @endif
                                     @endrole
                                 </form>

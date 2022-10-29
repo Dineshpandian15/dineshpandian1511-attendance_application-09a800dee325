@@ -16,6 +16,7 @@
                         <th>Task</th>
                         <th>Choose Time</th>
                         <th>Status</th>
+                        <th>Action</th>
                     </tr>
                     </thead>
                     <tbody>
@@ -32,6 +33,9 @@
                                 @elseif($value->status==1)
                                     <span class=" p-2 m-1 badge bg-success text-white">Approved</span>
                                 @endif
+                            </td>
+                            <td>
+                                <a class="btn btn-primary" href="{{ route('approve',$value->id) }}">Approve</a>
                             </td>
                         </tr>
                     @endforeach

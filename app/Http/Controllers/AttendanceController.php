@@ -4,9 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreAttendanceRequest;
 use App\Models\Attendance;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use Mockery\Exception;
 
 class AttendanceController extends Controller
 {
@@ -17,7 +20,11 @@ class AttendanceController extends Controller
      */
     public function index()
     {
-        $value = Attendance::all();
+        if (Auth::user()->name == 'admin') {
+            $value = Attendance::with('user')->get();
+        } else {
+            $value = Attendance::all()->where('user_id', '=', Auth::id());
+        }
         return view('attendance.index', compact('value'));
     }
 
@@ -42,7 +49,7 @@ class AttendanceController extends Controller
         $value = $request->all();
         $value['user_id'] = Auth::id();
         Attendance::create($value);
-        return redirect()->route('attendance.index');
+        return redirect()->route('attendance.index')->with('success', 'Attendance entry successfully added.');
 
     }
 
@@ -54,7 +61,14 @@ class AttendanceController extends Controller
      */
     public function edit($id)
     {
-        $value = Attendance::find($id);
+        try {
+            $value = Attendance::findOrFail($id);
+        } catch (ModelNotFoundException $exception) {
+            return redirect('/attendance')->with('error', 'Attendance entry id not found');
+        } catch (\Exception $exception) {
+            Log::error('something went wrong ' . $exception->getMessage());
+            return redirect('/attendance')->with('error', 'Something went wrong');
+        }
         return view('attendance.edit', compact('value'));
     }
 
@@ -69,15 +83,40 @@ class AttendanceController extends Controller
     {
         $value = Attendance::find($id);
         $value->update($request->all());
-        return redirect()->route('attendance.index');
+        return redirect()->route('attendance.index')->with('success', 'Attendance entry successfully updated.');
     }
 
+    /**
+     * @param $id
+     * @return \Illuminate\Http\RedirectResponse
+     * Attendance approved status
+     */
     public function approveStatus($id)
     {
-        $value = Attendance::find($id);
-        $value->status = 1;
-        $value->save();
-        return redirect()->route('attendance.index');
+        try {
+            $value = Attendance::findOrFail($id);
+            $value->status = 1;
+            $value->save();
+        } catch (ModelNotFoundException $exception) {
+            return redirect('/attendance')->with('error', 'Attendance approve id not found');
+        } catch (\Exception $exception) {
+            Log::error('something went wrong ' . $exception->getMessage());
+            return redirect('/attendance')->with('error', 'Something went wrong');
+        }
+        return redirect()->route('attendance.index')->with('success', 'Attendance entry successfully approved.');
+    }
+
+    /*
+     * Attendance approve status for all
+     */
+    public function approveAll()
+    {
+        $entries = Attendance::with('user')->get();
+        foreach ($entries as $entry) {
+            $entry->status = 1;
+            $entry->save();
+        }
+        return redirect()->route('attendance.index')->with('success', 'Attendance entries successfully approved.');
     }
 
     /**
@@ -88,8 +127,15 @@ class AttendanceController extends Controller
      */
     public function destroy($id)
     {
-        $value = Attendance::find($id);
-        $value->delete();
-        return redirect()->route('attendance.index');
+        try {
+            $value = Attendance::find($id);
+            $value->delete();
+        } catch (ModelNotFoundException $exception) {
+            return redirect('/attendance')->with('error', 'Attendance delete id not found');
+        } catch (\Exception $exception) {
+            Log::error('something went wrong ' . $exception->getMessage());
+            return redirect('/attendance')->with('error', 'Something went wrong');
+        }
+        return redirect()->route('attendance.index')->with('success', 'Attendance entry successfully deleted.');
     }
 }

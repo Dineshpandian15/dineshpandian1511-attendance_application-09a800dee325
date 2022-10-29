@@ -21,5 +21,5 @@
                                 <a class="btn btn-primary" href="{{ route('users.show',$user->id) }}">Show</a>
                             </td>
                         </tr>
-    @endforeach
+                    @endforeach
 @endsection

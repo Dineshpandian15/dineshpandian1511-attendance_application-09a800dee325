@@ -29,7 +29,8 @@ Route::get('/home', function () {
     return view('home');
 })->middleware('auth')->name('home');
 
-Route::resource('attendance', AttendanceController::class)->middleware(['auth', 'role:user']);
-Route::resource('attendance', AttendanceController::class)->middleware(['auth', 'role:admin'])->except('create', 'edit', 'delete');
+Route::resource('attendance', AttendanceController::class)->middleware(['auth','role:admin|user']);
 Route::resource('users', UserController::class)->middleware(['auth', 'role:admin']);
 Route::get('approve/{id}', [AttendanceController::class, 'approveStatus'])->name("approve")->middleware('role:admin');
+Route::get('approve-all', [AttendanceController::class, 'approveAll'])->name("approve-all")->middleware('role:admin');
+
