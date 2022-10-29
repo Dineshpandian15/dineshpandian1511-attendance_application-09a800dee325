@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Attendance extends Model
 {
     use HasFactory;
+
     protected $table = 'attendances';
     protected $fillable = [
         'id',
@@ -15,7 +16,12 @@ class Attendance extends Model
         'description',
         'project',
         'task',
-        'choose_time'
+        'choose_time',
+        'user_id'
     ];
 
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }

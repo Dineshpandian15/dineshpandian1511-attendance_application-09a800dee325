@@ -6,6 +6,7 @@ use App\Http\Requests\StoreAttendanceRequest;
 use App\Models\Attendance;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 
 class AttendanceController extends Controller
 {
@@ -27,7 +28,6 @@ class AttendanceController extends Controller
      */
     public function create()
     {
-        //
         return view('attendance.create');
     }
 
@@ -39,22 +39,10 @@ class AttendanceController extends Controller
      */
     public function store(StoreAttendanceRequest $request)
     {
-        //
-        $value = Attendance::create($request->all());
+        $value = $request->all();
+        $value['user_id'] = Auth::id();
+        Attendance::create($value);
         return redirect()->route('attendance.index');
-
-    }
-
-    /**
-     * Display the specified resource.
-     *
-     * @param int $id
-     * @return \Illuminate\Http\Response
-     */
-    public function show($id)
-    {
-        //
-
 
     }
 
@@ -66,7 +54,6 @@ class AttendanceController extends Controller
      */
     public function edit($id)
     {
-        //
         $value = Attendance::find($id);
         return view('attendance.edit', compact('value'));
     }
@@ -80,9 +67,16 @@ class AttendanceController extends Controller
      */
     public function update(StoreAttendanceRequest $request, $id)
     {
-        //
         $value = Attendance::find($id);
         $value->update($request->all());
+        return redirect()->route('attendance.index');
+    }
+
+    public function approveStatus($id)
+    {
+        $value = Attendance::find($id);
+        $value->status = 1;
+        $value->save();
         return redirect()->route('attendance.index');
     }
 
@@ -94,7 +88,6 @@ class AttendanceController extends Controller
      */
     public function destroy($id)
     {
-        //
         $value = Attendance::find($id);
         $value->delete();
         return redirect()->route('attendance.index');
