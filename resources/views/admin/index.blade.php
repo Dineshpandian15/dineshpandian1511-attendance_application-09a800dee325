@@ -6,20 +6,17 @@
                 <div class="d-flex flex-row justify-content-between m-2">
                     <div><h4 class="p-2 card-title">User List</h4></div>
                 </div>
-                <table class="table table-bordered w-100" id="attendance-crud">
+                <table class="table table-bordered user-crud w-100">
                     <thead>
                     <tr class="text-center">
+                        <th>Id</th>
                         <th>Name</th>
+                        <th>Email</th>
                         <th>User details</th>
                     </tr>
                     </thead>
-                    <tbody>
-                    @foreach($users as $user)
-                        <tr>
-                            <td>{{$user->name}}</td>
-                            <td>
-                                <a class="btn btn-primary" href="{{ route('users.show',$user->id) }}">Show</a>
-                            </td>
-                        </tr>
-                    @endforeach
+                </table>
+            </div>
+        </div>
+    </main>
 @endsection
