@@ -10,6 +10,7 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Mockery\Exception;
+use Yajra\DataTables\DataTables;
 
 class AttendanceController extends Controller
 {
@@ -21,11 +22,29 @@ class AttendanceController extends Controller
     public function index()
     {
         if (Auth::user()->name == 'admin') {
-            $value = Attendance::with('user')->get();
+            if (request()->ajax()) {
+                $value = Attendance::with('user')->get();
+                return datatables()->of($value)
+                    ->addColumn('action', function ($value) {
+                        return view('admin.action', compact('value'));
+                    })
+                    ->rawColumns(['action'])
+                    ->toJson();
+            }
+            return view('attendance.index');
         } else {
-            $value = Attendance::all()->where('user_id', '=', Auth::id());
+            if (request()->ajax()) {
+                $value = Attendance::with('user')->where('user_id', Auth::id())->get();
+                return datatables()
+                    ->of($value)
+                    ->addColumn('action', function ($value) {
+                        return view('admin.action', compact('value'));
+                    })
+                    ->rawColumns(['action'])
+                    ->toJson();
+            }
+            return view('attendance.index');
         }
-        return view('attendance.index', compact('value'));
     }
 
     /**

@@ -20,7 +20,6 @@ class UserController extends Controller
             $users = User::where('name', '!=', 'admin')->select('*');
             return Datatables::of($users)
                 ->addIndexColumn()
-                ->addColumn('action', 'admin.action')
                 ->addColumn('action', function ($id) {
                     $showButton = '<div class="d-flex"><div class="p-1"><a href="' . route("users.show", $id->id) . '" class="btn btn-sm btn-secondary">Show</a></div>';
                     return $showButton;

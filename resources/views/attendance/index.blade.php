@@ -22,7 +22,7 @@
                         <p>{{ $message }}</p>
                     </div>
                 @endif
-                <table class="table table-bordered w-100" id="attendance-crud">
+                <table class="table table-bordered w-100 attendance-crud">
                     <thead>
                     <tr class="text-center">
                         <th>Id</th>
@@ -33,53 +33,12 @@
                         <th>Task</th>
                         <th>Choose Time</th>
                         <th>Status</th>
+                        <th>Action</th>
                     </tr>
                     </thead>
-                    <tbody>
-                    @foreach($value as $val)
-                        <tr>
-                            <td>{{$val->id}}</td>
-                            <td>{{$val->user->name}}</td>
-                            <td>{{$val->date}}</td>
-                            <td>{{$val->description}}</td>
-                            <td>{{$val->project}}</td>
-                            <td>{{$val->task}}</td>
-                            <td>{{$val->choose_time}}</td>
-                            <td>@if($val->status==0)
-                                    <span class=" p-2 m-1 badge bg-warning text-white">Pending</span>
-                                @elseif($val->status==1)
-                                    <span class=" p-2 m-1 badge bg-success text-white">Approved</span>
-                                @endif
-                            </td>
-                            <td>
-                                <form action="{{ route('attendance.destroy',$val->id) }}" method="POST">
-                                    @role('user')
-                                    @if($val->status==0)
-                                        <a class="btn btn-primary"
-                                           href="{{ route('attendance.edit',$val->id) }}">Edit</a>
-                                    @endif
-                                    @endrole
-                                    @role('admin')
-                                    <a class="btn btn-primary" href="{{ route('approve',$val->id) }}">Approve</a>
-                                    @endrole
-                                    @csrf
-                                    @method('DELETE')
-                                    @role('user')
-                                    @if($val->status==0)
-                                        <button type="submit" class="btn btn-danger"
-                                                onclick="return confirm('Are you sure?')">Delete
-                                        </button>
-                                    @endif
-                                    @endrole
-                                </form>
-                            </td>
-                        </tr>
-                    @endforeach
-                    </tbody>
                 </table>
             </div>
         </div>
     </main>
-
 @endsection
 

@@ -243,7 +243,43 @@
             columns: [
                 {data: 'id', name: 'id'},
                 {data: 'name', name: 'name'},
-                {data: 'email', name:'email'},
+                {data: 'email', name: 'email'},
+                {
+                    data: 'action',
+                    name: 'action',
+                    orderable: true,
+                    searchable: true
+                },
+            ]
+        });
+
+    });
+</script>
+<script type="text/javascript">
+    $(function () {
+        var table = $('.attendance-crud').DataTable({
+            processing: true,
+            serverSide: true,
+            ajax: "{{ route('attendance.index') }}",
+            columns: [
+                {data: 'id', name: 'id'},
+                {data: 'user.name', name: 'user.name'},
+                {data: 'date', name: 'date'},
+                {data: 'description', name: 'description'},
+                {data: 'project', name: 'project'},
+                {data: 'task', name: 'task'},
+                {data: 'choose_time', name: 'choose_time'},
+                {
+                    data: 'status',
+                    render: function (data) {
+
+                        if (data == 0) {
+                            return '<span class=" p-2 m-1 badge bg-warning text-white">Pending</span>';
+                        } else if (data == 1) {
+                            return '<span class=" p-2 m-1 badge bg-success text-white">Approved</span>';
+                        }
+                    }
+                },
                 {
                     data: 'action',
                     name: 'action',
