@@ -147,7 +147,7 @@ class AttendanceController extends Controller
     public function destroy($id)
     {
         try {
-            $value = Attendance::find($id);
+            $value = Attendance::findOrFail($id);
             $value->delete();
         } catch (ModelNotFoundException $exception) {
             return redirect('/attendance')->with('error', 'Attendance delete id not found');
