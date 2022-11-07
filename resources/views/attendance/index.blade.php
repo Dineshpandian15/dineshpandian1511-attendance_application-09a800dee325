@@ -22,6 +22,15 @@
                         <p>{{ $message }}</p>
                     </div>
                 @endif
+                <form action="{{route('date-range')}}" method="POST">
+                    @csrf
+                    <label for="from_date">From</label>
+                    <input type="date" id="from_date" name="from_date"/>
+                    <label for="to_date">To</label>
+                    <input type="date" id="to_date" name="to_date"/>
+                    <button type="submit" name="submit" class="btn btn-primary m-1">Search</button>
+                    <a href="/attendance" class="btn btn-success m-1">Back</a>
+                </form>
                 <table class="table table-bordered w-100 attendance-crud">
                     <thead>
                     <tr class="text-center">

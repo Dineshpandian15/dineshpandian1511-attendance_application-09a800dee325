@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\DateRangeController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\UserController;
@@ -29,8 +30,8 @@ Route::get('/home', function () {
     return view('home');
 })->middleware('auth')->name('home');
 
-Route::resource('attendance', AttendanceController::class)->middleware(['auth','role:admin|user']);
+Route::resource('attendance', AttendanceController::class)->middleware(['auth', 'role:admin|user']);
 Route::resource('users', UserController::class)->middleware(['auth', 'role:admin']);
 Route::get('approve/{id}', [AttendanceController::class, 'approveStatus'])->name("approve")->middleware('role:admin');
 Route::get('approve-all', [AttendanceController::class, 'approveAll'])->name("approve-all")->middleware('role:admin');
-
+Route::post('date-range', [DateRangeController::class, 'index'])->name("date-range");
